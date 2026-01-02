@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: Crawler
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/crawler?options=-c%20TimeZone=UTC
+    username: crawler
+    password: crawler
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+
+
+aws:
+  region: us-east-1
+  s3:
+    bucket: comic-datalake
+    endpoint: http://localhost:9000
+    access-key: minioadmin
+    secret-key: minioadmin123
